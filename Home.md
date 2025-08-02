@@ -1,6 +1,6 @@
 # Welcome to the Owlculus Wiki
 
-## 🦉 What is this app?
+## What is this app?
 
 Owlculus is a **100% free and open-source** OSINT investigation platform and toolkit that combines:
 
@@ -12,11 +12,10 @@ Owlculus is a **100% free and open-source** OSINT investigation platform and too
 - **Automated Workflows** - Run "hunts" to orchestrate multi-step investigations
 - **Cross-Case Analysis** - Discover connections between separate investigations
 
-## 📚 Documentation
+## Documentation
 
 ### Getting Started
-- [Installation Guide]() - Set up Owlculus with Docker
-- [Quick Start Tutorial]() - Your first investigation
+- Check out the [Getting Started](https://github.com/be0vlk/owlculus/wiki/Getting-Started) page for setup and a quick intro
 
 ### User Guides
 - [Case Management]() - Creating and managing investigations
@@ -37,19 +36,19 @@ Owlculus is a **100% free and open-source** OSINT investigation platform and too
 - [Plugin Development]() - Create custom OSINT plugins
 - [Hunt Creation Guide]() - Build automated investigation workflows
 
-## 🛠️ Technology Stack
+## Technology Stack
 
 - **Backend**: Python (FastAPI), PostgreSQL, SQLModel
 - **Frontend**: Vue.js 3, Vuetify 3, TypeScript
 - **Infrastructure**: Docker, Docker Compose
 - **Extension**: Chrome Extension API (Manifest V3)
 
-## 🤝 Community
+## Community
 
 - [GitHub Issues](https://github.com/be0vlk/owlculus/issues) - Report bugs or request features
 - [Discussions](https://github.com/be0vlk/owlculus/discussions) - Ask questions and share ideas
 
-## 📊 Project Status
+## Project Status
 
 **Active Development**: Owlculus is under active development. New features and improvements are added regularly so be sure to `git pull` often!
 
@@ -60,7 +59,7 @@ Owlculus is a **100% free and open-source** OSINT investigation platform and too
 - Cloud deployment templates (AWS, GCP, Azure)
 - Python SDK for automation
 
-## 🔒 Security & Privacy
+## Security & Privacy
 
 Owlculus is designed with security in mind:
 - All data stays on your infrastructure
@@ -68,8 +67,6 @@ Owlculus is designed with security in mind:
 - Secure, role-based access control
 - Completely open source for full transparency
 
-## 📄 License
+## License
 
 Owlculus is licensed under the GNU General Public License v3.0 (GPL-3.0). This ensures it remains free and open source forever.
-
----
