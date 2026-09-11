@@ -1,72 +1,68 @@
 # Welcome to the Owlculus Wiki
 
-## What is this app?
+Owlculus is a forever free, open-source, self-hosted OSINT investigation platform for individuals and teams. It brings case management, evidence collection, entity tracking, and investigative tools into one browser-based workspace.
 
-Owlculus is a **100% free and open-source** OSINT investigation platform and toolkit that combines:
+## What you can do
 
-- **Case Management System** - Track multiple investigations with role-based access control and automatic case number generation
-- **Multi-user Collaboration** - Work on OSINT investigation solo or with a team in real time and use the Tasks feature to keep on track
-- **OSINT Tool Integration** - Run popular and custom OSINT tools directly from your browser
-- **Evidence Organization** - Structured storage with browser extension support
-- **Entity Tracking** - Keep organized notes on different people, companies, domains, IPs, and vehicles
-- **Automated Workflows** - Run "hunts" to orchestrate multi-step investigations
-- **Cross-Case Analysis** - Discover connections between separate investigations
+- **Manage Cases:** Organize investigations, assign team members, and track work with Tasks.
+- **Track Entities:** Record people, companies, domains, IP addresses, and vehicles, with notes and supporting information.
+- **Organize Evidence:** Store investigation files and browser captures within a Case.
+- **Run OSINT Plugins:** Use integrated tools and external data providers from your browser.
+- **Build automated Hunts:** Combine investigative steps into reusable workflows.
+- **Find connections:** Use correlation tools to identify relationships across Cases you can access.
+- **Collaborate:** Work with a team, assign tasks, and control access through Admin, Investigator and Analyst roles with case membership.
+- **Capture from the browser:** Save page HTML or a screenshot of the visible tab as evidence using the Owlculus browser extension.
 
-## Documentation
+Feature availability and interface details depend on the version you install. Development-branch features may not yet be available on `main`.
 
-### Getting Started
-- Check out the [Getting Started](https://github.com/be0vlk/owlculus/wiki/Getting-Started) page for setup and a quick intro
+## Getting started
 
-### User Guides
-- [Case Management]() - Creating and managing investigations
-- [Entity System]() - Tracking investigation subjects
-- [Evidence Management]() - Organizing files and captures
-- [Browser Extension]() - Web page and screenshot capture
-- [User Roles & Permissions]() - Admin, Investigator, and Analyst roles
+Start with [Getting Started](https://github.com/be0vlk/owlculus/wiki/Getting-Started) for installation and an introduction to the application.
 
-### OSINT Features
-- [Plugin System]() - Available OSINT tools and integrations
-- [Hunts]() - Running automated workflows
-- [Correlation Scanner]() - Finding cross-case connections
-- [API Documentation]() - RESTful API reference
+A typical investigation follows this path:
 
-### Development
-- [Architecture Overview]() - System design and components
-- [Contributing Guide]() - How to contribute to Owlculus
-- [Plugin Development]() - Create custom OSINT plugins
-- [Hunt Creation Guide]() - Build automated investigation workflows
+1. Sign in and create or select a Case.
+2. Add the Entities relevant to your investigation.
+3. Collect Evidence and record Notes.
+4. Run Plugins or Hunts available to your role and installation.
+5. Review results and use Tasks to track follow-up work.
 
-## Technology Stack
+Some Plugins and Hunts require external services or provider API keys.
 
-- **Backend**: Python (FastAPI), PostgreSQL, SQLModel
-- **Frontend**: Vue.js 3, Vuetify 3, TypeScript
-- **Infrastructure**: Docker, Docker Compose
-- **Extension**: Chrome Extension API (Manifest V3)
+## Background investigations
+
+The current development implementation runs Plugins and Hunts as background executions associated with a Case. Work can be queued or running, and retained execution history lets you return to status and results after navigating away.
+
+Access to execution history does not automatically grant permission to submit Hunts. Available controls depend on your role and Case access.
+
+## Documentation and source
+
+- [Getting Started](https://github.com/be0vlk/owlculus/wiki/Getting-Started) — Installation and introductory workflows.
+- [Repository README](https://github.com/be0vlk/owlculus#readme) — Project overview and repository documentation.
+- [Browser Extension](https://github.com/be0vlk/owlculus/tree/main/extension) — Extension source and installation information.
+- [Source Code](https://github.com/be0vlk/owlculus) — Application code, deployment configuration, and contributor resources.
+
+## Development and updates
+
+Owlculus is under active development. Use `main` for production and reserve `dev` for development and testing.
+
+Before upgrading, review the instructions and configuration for your target version. Back up PostgreSQL data and uploaded Evidence, preserve existing configuration and volumes, and coordinate updates across the application and background execution services.
+
+Pulling new source code alone does not complete an upgrade. Destructive clean/reset options are not an upgrade procedure.
+
+## Security and privacy
+
+Owlculus stores application data on the infrastructure where you deploy it. Plugins, Hunts, and optional integrations may send queries or selected information to external services.
+
+- Grant users only the access they need for their investigations.
+- Review provider requirements before submitting investigation data.
+- Keep passwords, API keys, setup tokens, and authentication tokens out of public logs and screenshots.
+- Review browser captures before sharing them; captured content may contain sensitive information.
+- Maintain backups and protect access to your deployment.
 
 ## Community
 
-- [GitHub Issues](https://github.com/be0vlk/owlculus/issues) - Report bugs or request features
-- [Discussions](https://github.com/be0vlk/owlculus/discussions) - Ask questions and share ideas
+- [GitHub Issues](https://github.com/be0vlk/owlculus/issues) — Report bugs and request features.
+- [GitHub Discussions](https://github.com/be0vlk/owlculus/discussions) — Ask questions and share ideas that are not bugs.
 
-## Project Status
-
-**Active Development**: Owlculus is under active development. New features and improvements are added regularly so be sure to `git pull` often!
-
-### Roadmap Highlights
-- Enhanced plugin library with more OSINT tools
-- LLM integration for AI-powered analysis
-- Advanced analytics and visualization
-- Cloud deployment templates (AWS, GCP, Azure)
-- Python SDK for automation
-
-## Security & Privacy
-
-Owlculus is designed with security in mind:
-- All data stays on your infrastructure
-- Core functionality does not require any internet connection (only plugins/hunts)
-- Secure, role-based access control
-- Completely open source for full transparency
-
-## License
-
-Owlculus is licensed under the GNU General Public License v3.0 (GPL-3.0). This ensures it remains free and open source forever.
+For contributions, read `CONTRIBUTING.md` in the repo root.
