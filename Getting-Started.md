@@ -17,6 +17,10 @@ This page assumes Owlculus is installed and you have an administrator account. I
 7. Click **Create Case**.
 8. Open the Case from the list.
 
+![Cases list](images/cases.png)
+
+![New Case dialog](images/case-new.png)
+
 The active Case, shown in the switcher at the top of the sidebar, determines the context for **Dashboard**, **Tasks**, **Plugins**, **Hunts**, and **Strixy (WIP)**. Check the active Case before submitting work. Administrators also see **Admin** and **Clients** in the sidebar; other users see **Settings**.
 
 If no Case is accessible, create one if your role allows it or ask an administrator for access. Case-specific navigation may remain unavailable until an accessible Case is selected.
@@ -33,6 +37,8 @@ The workspace tabs are:
 4. **Plugins & Hunts**
 5. **Tasks**
 
+![Case workspace showing the Entities tab](images/case-workspace.png)
+
 The **Plugins & Hunts** tab contains combined execution history. Analysts can view this history for accessible Cases, but the **Hunts** page is not shown to Analysts.
 
 ### 3. Add an Entity
@@ -44,6 +50,8 @@ The **Plugins & Hunts** tab contains combined execution history. Analysts can vi
 5. Review any possible-duplicate notice.
 6. Click **Add Entity** to save.
 
+![Add New Entity dialog](images/entity-add.png)
+
 ### 4. Upload Evidence
 
 1. Open **Evidence**.
@@ -52,6 +60,8 @@ The **Plugins & Hunts** tab contains combined execution history. Analysts can vi
 4. Choose files or drop them into the upload dialog (up to 10 files per upload).
 5. Optionally add a **Category** and **Description**.
 6. Click **Upload**.
+
+![Upload Evidence dialog](images/evidence-upload.png)
 
 Wait for the upload to finish, then confirm that the Evidence appears in the Case.
 
@@ -67,6 +77,8 @@ Wait for the upload to finish, then confirm that the Evidence appears in the Cas
 6. Turn on **Save to case evidence** if the Plugin offers it and you want it.
 7. Click **Execute Plugin**.
 
+![Plugins page with DNS Lookup expanded](images/plugins.png)
+
 For an initial example, use DNS Lookup with a domain you are authorized to investigate.
 
 Leaving the page does not cancel accepted work. Reopen the execution through Plugin history or the Case’s **Plugins & Hunts** tab to inspect retained status and results.
@@ -80,6 +92,8 @@ Hunts run a sequence of investigation steps.
 3. Choose a Hunt.
 4. Review its parameters and required provider keys.
 5. Click **Execute Hunt**.
+
+![Hunt Management page](images/hunts.png)
 
 Hunts also run asynchronously. Required step failures can produce a partial outcome with retained results.
 
