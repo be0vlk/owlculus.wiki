@@ -18,7 +18,7 @@ Owlculus is a forever free, open-source, self-hosted OSINT investigation platfor
 
 ## Getting started
 
-Start with [Getting Started](https://github.com/be0vlk/owlculus/wiki/Getting-Started) for installation and an introduction to the application.
+Start with [[Installation]] to set up Owlculus, then follow [[Getting Started|Getting-Started]] for your first Case.
 
 A typical investigation follows this path:
 
@@ -38,9 +38,13 @@ Submitting Plugins and Hunts requires a non-Analyst role and Case access. Availa
 
 ## Documentation and source
 
-- [Getting Started](https://github.com/be0vlk/owlculus/wiki/Getting-Started) — Installation and introductory workflows.
+- [[Installation]] — Docker setup, hostnames, ports, and the administrator account.
+- [[Getting Started|Getting-Started]] — Your first Case, Entities, Evidence, Plugins, and Hunts.
+- [[Upgrading and Backup|Upgrading-and-Backup]] — Upgrades, backups, and the destructive reset.
+- [[Browser Extension|Browser-Extension]] — Capturing web pages as Evidence.
+- [[Troubleshooting]] — Service logs and common problems.
 - [Repository README](https://github.com/be0vlk/owlculus#readme) — Project overview and repository documentation.
-- [Browser Extension](https://github.com/be0vlk/owlculus/tree/main/extension) — Extension source and installation information.
+- [Browser Extension source](https://github.com/be0vlk/owlculus/tree/main/extension) — Extension code.
 - [Security Policy](https://github.com/be0vlk/owlculus/security/policy) — Supported versions and private vulnerability reporting.
 - [Source Code](https://github.com/be0vlk/owlculus) — Application code, deployment configuration, and contributor resources.
 
@@ -48,7 +52,7 @@ Submitting Plugins and Hunts requires a non-Analyst role and Case access. Availa
 
 Owlculus is under active development. Run production from `main`, which carries the latest release (2.1.x); security fixes go only into the latest release on `main`. Never deploy the `dev` branch or the dev compose file in production.
 
-To upgrade, run `git pull` in the repo root, then `make setup`. Keep your existing `.env`, including `SECRET_KEY` and the `POSTGRES_*` values. If `make setup` reports a missing `RUNTIME_POSTGRES_PASSWORD`, see the upgrade note in the repository README.
+To upgrade, run `git pull` in the repo root, then `make setup`. Keep your existing `.env`, including `SECRET_KEY` and the `POSTGRES_*` values. If `make setup` reports a missing `RUNTIME_POSTGRES_PASSWORD`, follow [[Upgrading and Backup|Upgrading-and-Backup]].
 
 Back up PostgreSQL data and uploaded Evidence before upgrading. The `setup.sh --clean` option removes Owlculus Docker containers, images and volumes; it is not an upgrade procedure.
 
