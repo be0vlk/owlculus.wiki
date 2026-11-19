@@ -13,7 +13,7 @@ Owlculus is a forever free, open-source, self-hosted OSINT investigation platfor
 - **Ask Strixy:** An optional, read-only AI analyst answers questions about a Case's data. An Admin configures the provider (OpenAI, OpenAI-compatible, Anthropic or OpenRouter) and enables Strixy on each Case.
 - **Collaborate:** Work with a team, assign tasks, and control access through Admin, Investigator and Analyst roles with case membership. Analysts are read-only and cannot run Plugins or Hunts.
 - **Manage clients and invites:** Track clients on Cases and bring users in with invites.
-- **Export:** Download a whole Case as a ZIP bundle, entities as CSV, and Hunt execution results.
+- **Export:** Download a whole Case as a ZIP bundle, entities as CSV, and Hunt execution results. CSV cells that start with `=`, `+`, `-` or `@` get a leading `'` so spreadsheets don't run them as formulas. Use the JSON export for the raw values.
 - **Capture from the browser:** Save page HTML or a screenshot of the visible tab as evidence, into a chosen Case and folder, using the Owlculus browser extension.
 
 ## Getting started

@@ -79,7 +79,7 @@ Wait for the upload to finish, then confirm that the Evidence appears in the Cas
 
 ![Plugins page with DNS Lookup expanded](images/plugins.png)
 
-For an initial example, use DNS Lookup with a domain you are authorized to investigate.
+For an initial example, use DNS Lookup with a domain you are authorized to investigate. Leave **Nameservers** empty to use the server's own resolver. Custom nameservers must be public IP addresses, such as `1.1.1.1` or `8.8.8.8`. Private, loopback and other internal addresses are rejected.
 
 Leaving the page does not cancel accepted work. Reopen the execution through Plugin history or the Case’s **Plugins & Hunts** tab to inspect retained status and results.
 
