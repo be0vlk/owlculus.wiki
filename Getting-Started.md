@@ -36,6 +36,8 @@ Start interactive setup:
 make setup
 ```
 
+`make setup-dev` runs the same script in development mode.
+
 Choose one of these options:
 
 | Deployment | Purpose | Default browser URL |
@@ -70,7 +72,7 @@ There is no supported `--testdata` setup option. See **Optional development samp
 
 Setup creates a root `.env` file when one does not exist, generates installation secrets, builds the images, and starts services while waiting for readiness.
 
-A fresh installation includes PostgreSQL, Redis services, the API, an execution dispatcher, Plugin and Hunt workers, and the frontend.
+A fresh installation includes PostgreSQL, two Redis services, the API, an execution dispatcher, Plugin and Hunt workers, and the frontend (Caddy in production, Vite in development). A one-time `db-init` service prepares the database.
 
 Do not proceed past a failed build or readiness check. Inspect the relevant service logs using the troubleshooting commands below.
 
@@ -97,6 +99,20 @@ Setup does not generate an administrator password or require an email-verificati
 The token is printed in the initial backend logs. Rerunning setup for the same deployment can retrieve a pending token, but also repeats build/start work. A restart does not necessarily print the existing token again.
 
 Rerunning setup does **not** recover a forgotten administrator password.
+
+Additional users join through an invite: an administrator creates one under **Admin** > **Invites** and shares the link. Users can change their own password under **Settings**.
+
+## Upgrading
+
+Run `git pull` in the repository root, then rerun `make setup` (or `make setup-dev`). Your existing `.env` is kept.
+
+If setup reports a missing `RUNTIME_POSTGRES_PASSWORD`:
+
+1. Run `openssl rand -hex 32` to generate a password for the new restricted database login.
+2. Edit the existing `.env`. Add `RUNTIME_POSTGRES_USER=owlculus_runtime` (it must differ from `POSTGRES_USER`) and `RUNTIME_POSTGRES_PASSWORD=` followed by the generated value. If that login already exists, use its existing password.
+3. Keep `SECRET_KEY` and all existing `POSTGRES_*` values, save the file, and rerun setup.
+
+Merge any other new settings from the release's `.env.example` into your `.env` rather than replacing it.
 
 ## Remote HTTPS deployment
 
@@ -197,11 +213,12 @@ Development uses separate database, uploads, setup-token, and Redis volumes. Swi
 2. Click **New Case**, or **Create First Case** when no Cases are listed.
 3. Enter a descriptive **Title**.
 4. Select the **Client**, using **Personal** for work without an external client.
-5. Assign users if needed, and select a lead where appropriate.
-6. Click **Create Case**.
-7. Open the Case from the list.
+5. Under **Assign Users**, add users if needed and mark a lead where appropriate.
+6. If Strixy is available, optionally turn on **Enable Strixy** to let the Strixy AI assistant read this Case.
+7. Click **Create Case**.
+8. Open the Case from the list.
 
-The active Case determines the context for **Dashboard**, **Tasks**, **Plugins**, and **Hunts**. Check the active Case before submitting work.
+The active Case, shown in the switcher at the top of the sidebar, determines the context for **Dashboard**, **Tasks**, **Plugins**, **Hunts**, and **Strixy (WIP)**. Check the active Case before submitting work. Administrators also see **Admin** and **Clients** in the sidebar; other users see **Settings**.
 
 If no Case is accessible, create one if your role allows it or ask an administrator for access. Case-specific navigation may remain unavailable until an accessible Case is selected.
 
@@ -217,7 +234,7 @@ The workspace tabs are:
 4. **Plugins & Hunts**
 5. **Tasks**
 
-The **Plugins & Hunts** tab contains combined execution history. Analysts can view this history for accessible Cases, but that does not grant permission to submit Hunts. The separate Hunts navigation and submission controls depend on your role.
+The **Plugins & Hunts** tab contains combined execution history. Analysts can view this history for accessible Cases, but the **Hunts** page is not shown to Analysts.
 
 ### 3. Add an Entity
 
@@ -232,9 +249,9 @@ The **Plugins & Hunts** tab contains combined execution history. Analysts can vi
 
 1. Open **Evidence**.
 2. Click **Upload Evidence**.
-3. Select the destination folder.
-4. Choose files or drop them into the upload dialog.
-5. Optionally add a category and description.
+3. Select the **Destination Folder**.
+4. Choose files or drop them into the upload dialog (up to 10 files per upload).
+5. Optionally add a **Category** and **Description**.
 6. Click **Upload**.
 
 Wait for the upload to finish, then confirm that the Evidence appears in the Case.
@@ -246,9 +263,9 @@ Wait for the upload to finish, then confirm that the Evidence appears in the Cas
 1. Select the intended active Case.
 2. Open **Plugins**.
 3. Choose a Plugin and read its parameter requirements.
-4. Configure any required provider API key. Administrators manage these through the Admin API keys controls.
+4. Configure any required provider API key (for example Shodan, VirusTotal, or People Data Labs). Administrators manage these under **Admin** > **API keys**.
 5. Enter the parameters.
-6. Enable saving results to the Case if the Plugin offers that option and you want it.
+6. Turn on **Save to case evidence** if the Plugin offers it and you want it.
 7. Click **Execute Plugin**.
 
 For an initial example, use DNS Lookup with a domain you are authorized to investigate.
@@ -260,18 +277,22 @@ Leaving the page does not cancel accepted work. Reopen the execution through Plu
 Hunts run a sequence of investigation steps.
 
 1. Select the intended active Case.
-2. Open **Hunts**, if available for your role.
+2. Open **Hunts** (not shown to Analysts).
 3. Choose a Hunt.
 4. Review its parameters and required provider keys.
-5. Submit it using the available execution control.
+5. Click **Execute Hunt**.
 
 Hunts also run asynchronously. Required step failures can produce a partial outcome with retained results.
 
 ### Progress, cancellation, and failures
 
-Use the execution’s cancellation control when available. Navigating away is not cancellation, and a cancellation request may take time to finish.
+On a Hunt’s execution page, click **Cancel Hunt** to stop it. Navigating away is not cancellation, and a cancellation request may take time to finish.
 
 Failed or cancelled work may retain partial output. Review it before starting another execution, especially if the first run might already have contacted an external provider.
+
+## Strixy (work in progress)
+
+Strixy is an AI case assistant, opened from **Strixy (WIP)** in the sidebar. An administrator configures the provider, model, and API key under **Admin** > **Strixy** (or via the environment variables listed in `.env.example`). Local models must be reachable from the plugin-worker container, so use a LAN or tailnet IP rather than `localhost`.
 
 ## Install the browser extension
 
@@ -280,15 +301,15 @@ The extension captures page HTML or a screenshot of the visible tab and saves it
 1. In Chrome or a compatible Chromium browser, open `chrome://extensions/`.
 2. Enable **Developer mode**.
 3. Click **Load unpacked** and select the repository’s `extension` directory.
-4. Open the extension’s settings.
+4. Click the extension icon, then **Open Settings**.
 5. Enter **Owlculus Site URL** using your browser-facing site origin:
    - `http://localhost`
    - `http://localhost:5173` for development
    - `https://owlculus.example.com` for a remote installation
 6. Move focus out of the URL field and grant the requested site permission.
-7. Log in with your Owlculus credentials.
+7. Enter your Owlculus **Username** and **Password** and click **Login**.
 8. Open a page you want to capture, then open the extension popup.
-9. Select the Case and destination folder.
+9. Select the Case in **Select Case** and a folder in **Save to Folder**; optionally edit **Evidence Title**.
 10. Choose **Save Page** for HTML or **Screenshot** for the visible tab.
 
 Screenshots do not capture the entire scrollable page.
@@ -363,7 +384,7 @@ If users already exist, log in instead. Setup is not a password-reset mechanism.
 
 Merge missing settings from the release’s `.env.example` into your existing `.env`. Keep existing secrets and database credentials intact.
 
-For a missing runtime database password, follow the upgrade instructions above. Do not replace the entire `.env` to bypass validation.
+For a missing runtime database password, follow the **Upgrading** steps above. Do not replace the entire `.env` to bypass validation.
 
 ### Sharing diagnostics
 
