@@ -105,7 +105,7 @@ Failed or cancelled work may retain partial output. Review it before starting an
 
 ## Strixy (work in progress)
 
-Strixy is an AI case assistant, opened from **Strixy (WIP)** in the sidebar. An administrator configures the provider, model, and API key under **Admin** > **Strixy** (or via the environment variables listed in `.env.example`). Local models must be reachable from the plugin-worker container, so use a LAN or tailnet IP rather than `localhost`.
+Strixy is an AI case assistant, opened from **Strixy (WIP)** in the sidebar. An administrator configures the provider, model, and API key under **Admin** > **Strixy** (or via the environment variables listed in `.env.example`). If you set `OPENAI_COMPATIBLE_API_KEY` in the environment, also set `OPENAI_COMPATIBLE_BASE_URL` to the same base URL you enter under **Admin** > **Strixy**. The key is only sent to that URL. Local models must be reachable from the plugin-worker container, so use a LAN or tailnet IP rather than `localhost`.
 
 ## Next steps
 
