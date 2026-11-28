@@ -39,7 +39,7 @@ The workspace tabs are:
 
 ![Case workspace showing the Entities tab](images/case-workspace.png)
 
-Right-click a task, on the **Tasks** page or the Case's **Tasks** tab, to open it or change its status, priority, assignee or due date, or to delete it. On the **Tasks** page, with several tasks selected, right-click one of them to bulk assign or change status. The menu only shows what your role allows, and every action is also available from the task row.
+Right-click a task, on the **Tasks** page or the Case's **Tasks** tab, to open it or change its status, priority, assignee or due date, or to delete it. On the **Tasks** page, with several tasks selected, right-click one of them to bulk assign or change status. The menu only shows what your role allows. Every action in it is also available from the task row or the bulk bar.
 
 The **Plugins & Hunts** tab contains combined execution history. Analysts can view this history for accessible Cases, but the **Hunts** page is not shown to Analysts.
 
