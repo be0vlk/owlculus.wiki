@@ -54,6 +54,8 @@ The **Plugins & Hunts** tab contains combined execution history. Analysts can vi
 
 ![Add New Entity dialog](images/entity-add.png)
 
+Right-click an Entity row to open or delete it. With several Entities selected, right-click one of them to delete the whole selection. Analysts only get **Open**.
+
 ### 4. Upload Evidence
 
 1. Open **Evidence**.
@@ -66,6 +68,8 @@ The **Plugins & Hunts** tab contains combined execution history. Analysts can vi
 ![Upload Evidence dialog](images/evidence-upload.png)
 
 Wait for the upload to finish, then confirm that the Evidence appears in the Case.
+
+Right-click a folder to create a subfolder, upload files into it, rename or delete it. Right-click a file to open its preview, rename or delete it, extract its metadata or copy its hash. The row's **⋮** button shows the same list. With several items selected, right-click one of them to delete the whole selection. The menu only shows what your role allows.
 
 ## Run a Plugin or Hunt
 
