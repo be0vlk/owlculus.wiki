@@ -89,7 +89,7 @@ Right-click a folder to create a subfolder, upload files into it, rename or dele
 
 For an initial example, use DNS Lookup with a domain you are authorized to investigate. Leave **Nameservers** empty to use the server's own resolver. Custom nameservers must be public IP addresses, such as `1.1.1.1` or `8.8.8.8`. Private, loopback and other internal addresses are rejected.
 
-Leaving the page does not cancel accepted work. Reopen the execution through Plugin history or the Case’s **Plugins & Hunts** tab to inspect retained status and results.
+The results open in a dialog as soon as the execution is accepted. Leaving the page does not cancel accepted work. To reopen an execution, click it in the **History** tab of the Plugins page or in the Case’s **Plugins & Hunts** tab. Each row shows the target, status, start time and duration. Queued or running executions can be cancelled from their row, or from its right-click menu.
 
 ### Hunts
 
