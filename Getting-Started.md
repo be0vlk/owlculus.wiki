@@ -21,9 +21,9 @@ This page assumes Owlculus is installed and you have an administrator account. I
 
 ![New Case dialog](images/case-new.png)
 
-The active Case, shown in the switcher at the top of the sidebar, determines the context for **Dashboard**, **Tasks**, **Plugins**, **Hunts**, and **Strixy (WIP)**. Check the active Case before submitting work. The switcher lists Cases by case number and leaves out closed Cases, unless the closed Case is the active one. Administrators also see **Admin** and **Clients** in the sidebar; other users see **Settings**.
+The active Case, shown in the switcher at the top of the sidebar, determines the context for **Dashboard**, **Tasks**, **Plugins**, **Hunts**, and **Strixy**. Check the active Case before submitting work. The switcher lists Cases by case number and leaves out closed Cases, unless the closed Case is the active one. Administrators also see **Admin** and **Clients** in the sidebar; everyone sees **Settings**.
 
-On **Clients**, right-click a client to open, edit or delete it. In **Admin**, right-click a row in the users, invites, task templates or API keys table for the same actions as its buttons, such as resetting a password or copying an invite link. A user's **⋮** button shows the same list as its right-click menu.
+On **Clients**, right-click a client to edit or delete it. In **Admin**, right-click a row in the users, invites, task templates or API keys table for the same actions as its buttons, such as resetting a password or copying an invite link. A user's **⋮** button shows the same list as its right-click menu.
 
 If no Case is accessible, create one if your role allows it or ask an administrator for access. Case-specific navigation may remain unavailable until an accessible Case is selected.
 
@@ -115,9 +115,9 @@ Failed or cancelled work may retain partial output. Review it before starting an
 
 ## Strixy (work in progress)
 
-Strixy is an AI case assistant, opened from **Strixy (WIP)** in the sidebar. An administrator configures the provider, model, and API key under **Admin** > **Strixy** (or via the environment variables listed in `.env.example`). If you set `OPENAI_COMPATIBLE_API_KEY` in the environment, also set `OPENAI_COMPATIBLE_BASE_URL` to the same base URL you enter under **Admin** > **Strixy**. The key is only sent to that URL. Local models must be reachable from the plugin-worker container, so use a LAN or tailnet IP rather than `localhost`.
+Strixy is an AI case assistant, opened from **Strixy** in the sidebar. An administrator configures the provider, model, and API key under **Admin** > **Strixy** (or via the environment variables listed in `.env.example`). If you set `OPENAI_COMPATIBLE_API_KEY` in the environment, also set `OPENAI_COMPATIBLE_BASE_URL` to the same base URL you enter under **Admin** > **Strixy**. The key is only sent to that URL. Local models must be reachable from the plugin-worker container, so use a LAN or tailnet IP rather than `localhost`.
 
-Right-click the Strixy header for the same conversation actions as its **⋯** button: export, reanalyze, shared snapshots and delete. Right-click the name line above a message to share the conversation through that message. The message text itself keeps the browser's menu, so you can copy it.
+Right-click the Strixy header for the same conversation actions as its **⋯** button: export, reanalyze and delete. Click **Share** in the header to share the conversation or see its shared snapshots. To share the conversation through a particular message, click the share icon on the name line above it, or right-click that line. The message text itself keeps the browser's menu, so you can copy it.
 
 ## Next steps
 
