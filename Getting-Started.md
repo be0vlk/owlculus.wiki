@@ -21,7 +21,7 @@ This page assumes Owlculus is installed and you have an administrator account. I
 
 ![New Case dialog](images/case-new.png)
 
-The active Case, shown in the switcher at the top of the sidebar, determines the context for **Dashboard**, **Tasks**, **Plugins**, **Hunts**, and **Strixy (WIP)**. Check the active Case before submitting work. Administrators also see **Admin** and **Clients** in the sidebar; other users see **Settings**.
+The active Case, shown in the switcher at the top of the sidebar, determines the context for **Dashboard**, **Tasks**, **Plugins**, **Hunts**, and **Strixy (WIP)**. Check the active Case before submitting work. The switcher lists Cases by case number and leaves out closed Cases, unless the closed Case is the active one. Administrators also see **Admin** and **Clients** in the sidebar; other users see **Settings**.
 
 On **Clients**, right-click a client to open, edit or delete it. In **Admin**, right-click a row in the users, invites, task templates or API keys table for the same actions as its buttons, such as resetting a password or copying an invite link. A user's **⋮** button shows the same list as its right-click menu.
 
@@ -41,9 +41,11 @@ The workspace tabs are:
 
 ![Case workspace showing the Entities tab](images/case-workspace.png)
 
+Tasks on the **Tasks** page and the Case's **Tasks** tab are listed in groups by status. If your role allows it, type a title in **Add a task, press Enter** to add one, optionally picking an assignee, priority and due date first. Change a task's status, priority, due date or assignee in place from its row, or drag the row onto another status group to change its status.
+
 Right-click a task, on the **Tasks** page or the Case's **Tasks** tab, to open it or change its status, priority, assignee or due date, or to delete it. On the **Tasks** page, with several tasks selected, right-click one of them to bulk assign or change status. The menu only shows what your role allows. Every action in it is also available from the task row or the bulk bar.
 
-The **Plugins & Hunts** tab contains combined execution history. Analysts can view this history for accessible Cases, but the **Hunts** page is not shown to Analysts.
+The **Plugins & Hunts** tab contains combined execution history. Analysts see it as **Plugins**. Analysts can view this history for accessible Cases, but the **Hunts** page is not shown to Analysts.
 
 ### 3. Add an Entity
 
